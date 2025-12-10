@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Cancelled - Online Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-icon cancel">✗</div>
+    <h1>Payment Cancelled</h1>
+    <p class="confirmation-message">Your payment was cancelled. No charges have been made.</p>
+    <p class="confirmation-message">You can return to checkout and try again when you're ready.</p>
+    
+    <div class="confirmation-actions">
+        <a href="{% url 'checkout' %}" class="btn btn-primary">Return to Checkout</a>
+        <a href="{% url 'cart' %}" class="btn btn-secondary">View Cart</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}
+
+
+

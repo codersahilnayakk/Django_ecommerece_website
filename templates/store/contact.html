@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - ElectroMart{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+    <div class="container">
+        <h1 class="page-title">Contact Us</h1>
+        
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="contact-container">
+            <div class="contact-form-section">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark-color);">Send us a Message</h2>
+                <form method="post" class="contact-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="What is this regarding?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info-section">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark-color);">Get in Touch</h2>
+                
+                <div class="contact-info-item">
+                    <h3>📧 Email</h3>
+                    <p>For general inquiries and support:</p>
+                    <p><a href="mailto:admin@example.com">sahilnayak801@gmail.com</a></p>
+                    <p><a href="mailto:support@mystore.com">support@mystore.com</a></p>
+                </div>
+
+                <div class="contact-info-item">
+                    <h3>📞 Phone</h3>
+                    <p>Call us during business hours:</p>
+                    <p><a href="tel:+1234567890">+19 7441148697</a></p>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">Monday - Friday: 9:00 AM - 6:00 PM IST</p>
+                </div>
+
+                <div class="contact-info-item">
+                    <h3>📍 Address</h3>
+                    <p>Visit us at our office:</p>
+                    <p>12 Commerce Street<br>
+                    Punjab, India</p>
+                </div>
+
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.184133389012!2d-73.98811768459399!3d40.75889597932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="300" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

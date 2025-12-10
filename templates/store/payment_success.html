@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Success - Online Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-icon success">✓</div>
+    <h1>Payment Successful!</h1>
+    <p class="confirmation-message">Thank you for your purchase. Your payment has been processed successfully.</p>
+    <p class="confirmation-message">Redirecting to your order confirmation...</p>
+    
+    <div class="confirmation-actions">
+        <a href="{% url 'home' %}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}
+

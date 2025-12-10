@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Products - ElectroMart{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">All Products</h1>
+</div>
+
+<div class="product-list-container">
+    <aside class="filters">
+        <h3>Filters</h3>
+        
+        <form method="get" class="filter-form">
+            <div class="form-group">
+                <label for="search">Search</label>
+                <input type="text" name="search" id="search" value="{{ search_query }}" placeholder="Search products...">
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select name="category" id="category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="sort">Sort By</label>
+                <select name="sort" id="sort">
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                    <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Highest Rated</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">Clear</a>
+        </form>
+    </aside>
+
+    <div class="products-section">
+        {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                    <div class="product-card">
+                        <a href="{% url 'product_detail' product.pk %}">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                            {% else %}
+                                <div class="product-image-placeholder">No Image</div>
+                            {% endif %}
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-price">${{ product.price }}</p>
+                            {% if product.get_average_rating %}
+                                <div class="product-rating">
+                                    ⭐ {{ product.get_average_rating }} ({{ product.get_review_count }} reviews)
+                                </div>
+                            {% endif %}
+                            {% if not product.is_in_stock %}
+                                <span class="out-of-stock">Out of Stock</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if products.has_other_pages %}
+                <div class="pagination">
+                    {% if products.has_previous %}
+                        <a href="?page={{ products.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}" class="pagination-btn pagination-prev">Previous</a>
+                    {% endif %}
+                    
+                    <span class="pagination-info">
+                        Page {{ products.number }} of {{ products.paginator.num_pages }}
+                    </span>
+                    
+                    {% if products.has_next %}
+                        <a href="?page={{ products.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}" class="pagination-btn pagination-next">Next</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <p>No products found. Try adjusting your filters.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+

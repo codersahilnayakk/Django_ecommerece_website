@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Online Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Dashboard</h1>
+    <p>Welcome, {{ user.username }}!</p>
+</div>
+
+<div class="dashboard-container">
+    <div class="dashboard-section">
+        <h2>Recent Orders</h2>
+        {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-number">Order #{{ order.id }}</span>
+                            <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Total:</strong> ${{ order.total_amount }}</p>
+                            <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y" }}</p>
+                            <p><strong>Items:</strong> {{ order.items.count }}</p>
+                        </div>
+                        <a href="{% url 'order_confirmation' order.id %}" class="btn btn-small">View Details</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No orders yet. <a href="{% url 'product_list' %}">Start shopping!</a></p>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-section">
+        <h2>My Reviews</h2>
+        {% if reviews %}
+            <div class="reviews-list">
+                {% for review in reviews %}
+                    <div class="review-card">
+                        <div class="review-header">
+                            <a href="{% url 'product_detail' review.product.pk %}" class="review-product">{{ review.product.name }}</a>
+                            <span class="review-rating">⭐ {{ review.rating }}</span>
+                        </div>
+                        <p class="review-comment">{{ review.comment }}</p>
+                        <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No reviews yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Online Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Login</h1>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="form-errors">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+            </div>
+            <button type="submit" class="btn btn-primary btn-large btn-block">Login</button>
+        </form>
+        <div class="auth-links">
+            <a href="{% url 'password_reset' %}">Forgot Password?</a>
+            <a href="{% url 'register' %}">Don't have an account? Register</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

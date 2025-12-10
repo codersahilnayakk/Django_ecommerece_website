@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmation - ElectroMart{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-icon success">✓</div>
+    <h1>Payment Successful!</h1>
+    <p class="confirmation-message">Thank you for your purchase. Your payment has been processed successfully and your order has been confirmed.</p>
+    
+    <div class="order-details">
+        <h2>Order Details</h2>
+        <div class="detail-row">
+            <span class="detail-label">Order Number:</span>
+            <span class="detail-value">#{{ order.id }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Total Amount:</span>
+            <span class="detail-value">${{ order.total_amount }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Status:</span>
+            <span class="detail-value status-badge">{{ order.get_status_display }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Order Date:</span>
+            <span class="detail-value">{{ order.created_at|date:"F d, Y H:i" }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Shipping Address:</span>
+            <span class="detail-value">{{ order.address }}, {{ order.city }}, {{ order.state }} {{ order.zip_code }}</span>
+        </div>
+        {% if order.phone %}
+        <div class="detail-row">
+            <span class="detail-label">Phone:</span>
+            <span class="detail-value">{{ order.phone }}</span>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="order-items-detail">
+        <h2>Items Ordered</h2>
+        {% for item in order.items.all %}
+            <div class="order-item-detail">
+                <div class="order-item-info">
+                    <span class="item-name">{{ item.product.name }}</span>
+                    <span class="item-quantity">Quantity: {{ item.quantity }}</span>
+                </div>
+                <span class="item-price">${{ item.get_total_price }}</span>
+            </div>
+        {% endfor %}
+        <div class="order-total-row">
+            <span class="total-label">Total:</span>
+            <span class="total-value">${{ order.total_amount }}</span>
+        </div>
+    </div>
+    
+    <div class="confirmation-actions">
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">View All Orders</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}
+
+

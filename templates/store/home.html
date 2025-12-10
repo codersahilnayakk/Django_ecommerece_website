@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - ElectroMart{% endblock %}
+
+{% block messages %}
+{% if messages %}
+    <div class="container">
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message message-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Upgrade Your <span>Tech Life</span></h1>
+            <p>Laptops, Mobiles, and Accessories — All in One Place</p>
+            <div class="hero-buttons">
+                <a href="{% url 'product_list' %}" class="btn-primary">Shop Now</a>
+                <a href="{% url 'product_list' %}" class="btn-outline">Explore Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+{% if featured_products %}
+<section class="home-section">
+    <div class="container">
+        <h2 class="section-heading">Featured Products</h2>
+        <div class="featured-grid">
+            {% for product in featured_products %}
+                <div class="featured-card">
+                    <a href="{% url 'product_detail' product.pk %}" class="product-link">
+                        <div class="product-image-wrapper">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                            {% else %}
+                                <div class="product-image-placeholder">No Image</div>
+                            {% endif %}
+                            {% if not product.is_in_stock %}
+                                <span class="stock-badge out">Out of Stock</span>
+                            {% else %}
+                                <span class="stock-badge in">In Stock</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">{{ product.name }}</h3>
+                            <p class="product-price">${{ product.price }}</p>
+                            {% if product.get_average_rating %}
+                                <div class="product-rating">
+                                    <span class="stars">⭐</span>
+                                    <span class="rating-value">{{ product.get_average_rating }}</span>
+                                    <span class="rating-count">({{ product.get_review_count }})</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <button class="view-details-btn">View Details</button>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recommended Section -->
+{% if recommended_products %}
+<section class="home-section recommended-section">
+    <div class="container">
+        <h2 class="section-heading">Recommended for You</h2>
+        <div class="recommended-grid">
+            {% for product in recommended_products %}
+                <div class="recommended-card">
+                    <a href="{% url 'product_detail' product.pk %}" class="product-link">
+                        <div class="recommended-image-wrapper">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="recommended-img">
+                            {% else %}
+                                <div class="recommended-image-placeholder">No Image</div>
+                            {% endif %}
+                        </div>
+                        <div class="recommended-info">
+                            <h4 class="recommended-title">{{ product.name }}</h4>
+                            <p class="recommended-price">${{ product.price }}</p>
+                            {% if product.avg_rating %}
+                                <div class="recommended-rating">
+                                    <span class="stars">⭐</span>
+                                    <span>{{ product.avg_rating|floatformat:1 }}</span>
+                                </div>
+                            {% elif product.get_average_rating %}
+                                <div class="recommended-rating">
+                                    <span class="stars">⭐</span>
+                                    <span>{{ product.get_average_rating }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Why Choose Us Section -->
+<section class="home-section why-choose-us">
+    <div class="container">
+        <h2 class="section-heading">Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">⭐</span>
+                <h3>Trusted Quality</h3>
+                <p>We source only premium electronics from trusted manufacturers. Every product is tested and verified for quality assurance.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚚</span>
+                <h3>Fast Delivery</h3>
+                <p>Get your tech delivered quickly and safely. We offer express shipping options with real-time tracking for all orders.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>Secure Payments</h3>
+                <p>Your payment information is protected with industry-standard encryption. Shop with confidence using our secure checkout.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💬</span>
+                <h3>24/7 Support</h3>
+                <p>Our tech support team is available around the clock to help you with product questions, setup, and troubleshooting.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-heading">What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"ElectroMart has the best selection of electronics I've seen. I bought a laptop and it arrived in perfect condition. The customer service was excellent throughout!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-author-avatar">SM</div>
+                    <div class="testimonial-author-info">
+                        <h4>Sarah Mitchell</h4>
+                        <p>Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I've purchased multiple phones and accessories from ElectroMart. Great prices, fast shipping, and authentic products. This is my go-to store for all tech needs!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-author-avatar">JD</div>
+                    <div class="testimonial-author-info">
+                        <h4>John Davis</h4>
+                        <p>Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Outstanding experience! I got a smartwatch and camera from ElectroMart. Both products exceeded my expectations. The website is easy to navigate and checkout was smooth."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-author-avatar">EW</div>
+                    <div class="testimonial-author-info">
+                        <h4>Emily Wilson</h4>
+                        <p>Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="category-section">
+    <h2 class="category-title">Shop by Category</h2>
+    <p class="category-subtitle">Discover our best tech selections</p>
+    <div class="category-grid">
+        <div class="category-card">
+            <span class="category-emoji">💻</span>
+            <h3>Laptops</h3>
+            <p>Powerful and portable machines for work and play.</p>
+            <a href="{% url 'product_list' %}?category=laptops" class="category-btn">Explore →</a>
+        </div>
+        <div class="category-card">
+            <span class="category-emoji">📱</span>
+            <h3>Mobile Phones</h3>
+            <p>Smartphones with cutting-edge technology and style.</p>
+            <a href="{% url 'product_list' %}?category=mobiles" class="category-btn">Explore →</a>
+        </div>
+        <div class="category-card">
+            <span class="category-emoji">🎧</span>
+            <h3>Headphones</h3>
+            <p>Experience immersive sound with every beat.</p>
+            <a href="{% url 'product_list' %}?category=headphones" class="category-btn">Explore →</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
